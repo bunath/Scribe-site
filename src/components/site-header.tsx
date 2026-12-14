@@ -42,7 +42,7 @@ export function SiteHeader({ t, locale }: { t: Dictionary["nav"]; locale: Locale
           </span>
         </Link>
 
-        <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label={t.label}>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t.label}>
           {NAV.map((item) => (
             <Link
               key={item.href}

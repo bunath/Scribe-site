@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/ui/reveal";
-
-type Feature = { title: string; text: string; icon: React.ReactNode };
+import type { Dictionary } from "@/i18n/dictionaries/fr";
 
 const ICONS = {
   pen: (
@@ -23,64 +22,31 @@ const ICONS = {
   ),
 };
 
-const PILLARS: Feature[] = [
-  {
-    title: "Écrire avec WordScribe",
-    text: "Documents natifs, import DOCX, export DOCX et PDF, sauvegarde automatique et historique des versions.",
-    icon: ICONS.pen,
-  },
-  {
-    title: "Corriger sans se perdre",
-    text: "Envoi en correction à l'enseignant, verrou d'édition à bail et sauvegarde conditionnée pour éviter les écrasements.",
-    icon: ICONS.check,
-  },
-  {
-    title: "Partager en un geste",
-    text: "Un tronc commun collaboratif par feuille, des partages ciblés et un accusé de réception en fin de téléchargement.",
-    icon: ICONS.share,
-  },
-];
+const PILLAR_ICONS = [ICONS.pen, ICONS.check, ICONS.share];
+const MORE_ICONS = [ICONS.download, ICONS.users, ICONS.refresh];
 
-const MORE: Feature[] = [
-  {
-    title: "Télécharger sans peur",
-    text: "Des fichiers jusqu'à 110 Go, téléchargés par morceaux de 4 Mo avec reprise au même endroit après une coupure.",
-    icon: ICONS.download,
-  },
-  {
-    title: "Un compte par personne",
-    text: "Lié à Presence : un compte par personne de la feuille d'appel, un dossier privé par personne.",
-    icon: ICONS.users,
-  },
-  {
-    title: "Toujours à jour",
-    text: "Mises à jour automatiques signées via GitHub Releases, pour Windows, macOS et Linux.",
-    icon: ICONS.refresh,
-  },
-];
-
-export function Features() {
+export function Features({ t }: { t: Dictionary["features"] }) {
   return (
     <section id="decouvrir" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-16 sm:px-8 sm:py-20">
       <Reveal>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">Fonctionnalités</p>
+            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">{t.kicker}</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-scribe-ink sm:text-4xl">
-              Tout pour écrire, corriger et partager
+              {t.title}
             </h2>
           </div>
           <p className="max-w-sm text-sm text-scribe-muted">
-            Scribe réunit l'écriture, la correction et le partage dans un seul espace.
+            {t.intro}
           </p>
         </div>
       </Reveal>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {PILLARS.map((feature, index) => (
+        {t.pillars.map((feature, index) => (
           <Reveal key={feature.title} delay={index * 0.12} className="h-full">
             <article className="feature-card-dark flex h-full flex-col">
-              <div className="feature-icon-dark">{feature.icon}</div>
+              <div className="feature-icon-dark">{PILLAR_ICONS[index]}</div>
               <h3 className="mt-5 text-xl font-extrabold tracking-tight">{feature.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{feature.text}</p>
             </article>
@@ -89,10 +55,10 @@ export function Features() {
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {MORE.map((feature, index) => (
+        {t.more.map((feature, index) => (
           <Reveal key={feature.title} delay={index * 0.1} className="h-full">
             <article className="feature-card h-full">
-              <div className="feature-icon">{feature.icon}</div>
+              <div className="feature-icon">{MORE_ICONS[index]}</div>
               <h3 className="mt-4 text-base font-bold text-scribe-ink">{feature.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-scribe-muted">{feature.text}</p>
             </article>

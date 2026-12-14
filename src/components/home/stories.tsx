@@ -3,15 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/ui/reveal";
+import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { easeOutScribe } from "@/lib/motion";
-
-type Slide = {
-  number: string;
-  title: string;
-  text: string;
-  bullets: string[];
-  visual: React.ReactNode;
-};
 
 function DocVisual({ lines }: { lines: string[] }) {
   return (
@@ -29,91 +22,56 @@ function DocVisual({ lines }: { lines: string[] }) {
   );
 }
 
-const SLIDES: Slide[] = [
-  {
-    number: "01",
-    title: "Écrire",
-    text: "WordScribe est fait pour écrire longtemps sans se battre avec l'outil : le document se sauvegarde tout seul et son historique est toujours là.",
-    bullets: [
-      "Documents natifs, import DOCX, export DOCX et PDF",
-      "Sauvegarde automatique et historique des versions",
-      "Aperçus PDF, audio et vidéo dans l'application",
-    ],
-    visual: <DocVisual lines={["92%", "100%", "84%", "70%"]} />,
-  },
-  {
-    number: "02",
-    title: "Corriger",
-    text: "Le texte part chez l'enseignant en un geste, et personne n'écrase le travail de l'autre : un seul auteur modifie à la fois.",
-    bullets: [
-      "Envoi en correction à l'enseignant",
-      "Verrou d'édition à bail : on voit qui modifie",
-      "Sauvegarde conditionnée à la version chargée",
-    ],
-    visual: (
-      <div className="grid gap-3" aria-hidden>
-        <div className="rounded-2xl border border-white/10 bg-white p-4 shadow-xl">
-          <p className="text-xs font-bold text-scribe-ink">« Reformule ce paragraphe »</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-scribe-muted">Correction de l'enseignant, directement sur le document.</p>
-        </div>
-        <div className="ml-6 rounded-2xl border border-scribe-sky/40 bg-scribe-soft p-4 shadow-xl">
-          <p className="text-xs font-bold text-scribe-ink">Paragraphe reformulé ✓</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-scribe-muted">La correction est prise en compte, l'historique garde l'original.</p>
-        </div>
-      </div>
-    ),
-  },
-  {
-    number: "03",
-    title: "Partager",
-    text: "Le tronc commun réunit les documents de toute la feuille, et chaque partage sait qui peut le voir — avec un accusé de réception à la fin du téléchargement.",
-    bullets: [
-      "Tronc commun collaboratif par feuille",
-      "Partages ciblés, en lecture ou en modification",
-      "Accusé de réception en fin de téléchargement",
-    ],
-    visual: (
-      <div className="grid gap-3" aria-hidden>
-        {[
-          { name: "Tronc commun", meta: "Toute la feuille · 24 documents" },
-          { name: "Partagé avec moi", meta: "3 documents · lecture" },
-        ].map((row) => (
-          <div key={row.name} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white p-4 shadow-xl">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-scribe-soft text-scribe-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-xs font-bold text-scribe-ink">{row.name}</span>
-              <span className="block truncate text-[11px] text-scribe-muted">{row.meta}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-];
+const SLIDE_NUMBERS = ["01", "02", "03"];
 
-export function Stories() {
+export function Stories({ t }: { t: Dictionary["stories"] }) {
   const [index, setIndex] = useState(0);
   const reduceMotion = useReducedMotion();
-  const slide = SLIDES[index];
+  const slide = t.slides[index];
 
-  const goTo = (next: number) => setIndex((next + SLIDES.length) % SLIDES.length);
+  const goTo = (next: number) => setIndex((next + t.slides.length) % t.slides.length);
+
+  const visuals: React.ReactNode[] = [
+    <DocVisual key="doc" lines={["92%", "100%", "84%", "70%"]} />,
+    <div key="correction" className="grid gap-3" aria-hidden>
+      <div className="rounded-2xl border border-white/10 bg-white p-4 shadow-xl">
+        <p className="text-xs font-bold text-scribe-ink">{t.correctionRequest}</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-scribe-muted">{t.correctionRequestText}</p>
+      </div>
+      <div className="ml-6 rounded-2xl border border-scribe-sky/40 bg-scribe-soft p-4 shadow-xl">
+        <p className="text-xs font-bold text-scribe-ink">{t.correctionDone}</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-scribe-muted">{t.correctionDoneText}</p>
+      </div>
+    </div>,
+    <div key="share" className="grid gap-3" aria-hidden>
+      {t.shareRows.map((row) => (
+        <div key={row.name} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white p-4 shadow-xl">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-scribe-soft text-scribe-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-xs font-bold text-scribe-ink">{row.name}</span>
+            <span className="block truncate text-[11px] text-scribe-muted">{row.meta}</span>
+          </span>
+        </div>
+      ))}
+    </div>,
+  ];
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20" aria-label="Écrire, corriger, partager">
+    <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20" aria-label={t.ariaLabel}>
       <Reveal>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">Trois gestes</p>
+            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">{t.kicker}</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-scribe-ink sm:text-4xl">
-              Un seul espace pour tout le travail
+              {t.title}
             </h2>
           </div>
-          <div className="flex items-center gap-2" role="tablist" aria-label="Choisir un volet">
-            {SLIDES.map((item, i) => (
+          <div className="flex items-center gap-2" role="tablist" aria-label={t.choosePanel}>
+            {t.slides.map((item, i) => (
               <button
-                key={item.number}
+                key={SLIDE_NUMBERS[i]}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
@@ -125,7 +83,7 @@ export function Stories() {
                     : "border border-scribe-line bg-white text-scribe-muted hover:border-scribe-bright hover:text-scribe-ink"
                 }`}
               >
-                {item.number}
+                {SLIDE_NUMBERS[i]}
               </button>
             ))}
           </div>
@@ -136,7 +94,7 @@ export function Stories() {
         <div className="overflow-hidden rounded-3xl border border-scribe-line bg-white shadow-sm">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={slide.number}
+              key={SLIDE_NUMBERS[index]}
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 48 }}
               animate={{ opacity: 1, x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -48 }}
@@ -145,7 +103,7 @@ export function Stories() {
             >
               <div className="min-w-0">
                 <p className="text-5xl font-black tracking-tight text-scribe-soft sm:text-6xl" aria-hidden>
-                  {slide.number}
+                  {SLIDE_NUMBERS[index]}
                 </p>
                 <h3 className="-mt-4 text-2xl font-extrabold tracking-tight text-scribe-ink sm:text-3xl">
                   {slide.title}
@@ -160,21 +118,21 @@ export function Stories() {
                   ))}
                 </ul>
               </div>
-              <div className="min-w-0 rounded-2xl bg-gradient-to-br from-scribe-soft via-white to-scribe-soft p-4 sm:p-6">
-                {slide.visual}
+              <div className="stories-visual min-w-0 rounded-2xl p-4 sm:p-6">
+                {visuals[index]}
               </div>
             </motion.div>
           </AnimatePresence>
 
           <div className="flex items-center justify-between border-t border-scribe-line px-5 py-4 sm:px-8">
             <p className="text-xs font-bold uppercase tracking-widest text-scribe-quiet">
-              {index + 1} / {SLIDES.length} · {slide.title}
+              {index + 1} / {t.slides.length} · {slide.title}
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => goTo(index - 1)}
-                aria-label="Volet précédent"
+                aria-label={t.previous}
                 className="grid size-10 place-items-center rounded-full border border-scribe-line bg-white text-scribe-ink transition hover:border-scribe-bright hover:text-scribe-blue"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 18-6-6 6-6" /></svg>
@@ -182,7 +140,7 @@ export function Stories() {
               <button
                 type="button"
                 onClick={() => goTo(index + 1)}
-                aria-label="Volet suivant"
+                aria-label={t.next}
                 className="grid size-10 place-items-center rounded-full border border-scribe-line bg-white text-scribe-ink transition hover:border-scribe-bright hover:text-scribe-blue"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m9 18 6-6-6-6" /></svg>

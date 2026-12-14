@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { CURRENT_VERSION, GITHUB_REPO } from "@/lib/downloads";
+import { CURRENT_VERSION } from "@/lib/downloads";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/fr";
+import { localizedPath } from "@/lib/routes";
 import { ScribeLogo } from "@/components/logo";
 import { easeOutScribe } from "@/lib/motion";
+import { fmt } from "@/lib/format";
 
-export function HomeHero() {
+export function HomeHero({ t, locale }: { t: Dictionary["hero"]; locale: Locale }) {
   const reduceMotion = useReducedMotion();
   const reveal = (delay: number) => ({
     initial: { opacity: 0, y: 20 },
@@ -41,17 +45,16 @@ export function HomeHero() {
           {...reveal(0.3)}
           className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-scribe-sky sm:text-base"
         >
-          Écris, crée et collabore
+          {t.kicker}
         </motion.p>
 
         <motion.h1 {...reveal(0.42)} className="hero-title flex flex-col font-medium text-balance">
-          <span>Écrire, corriger,</span>
-          <span className="mt-1 text-scribe-sky">partager</span>
+          <span>{t.titleLine1}</span>
+          <span className="mt-1 text-scribe-sky">{t.titleLine2}</span>
         </motion.h1>
 
         <motion.p {...reveal(0.54)} className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl">
-          L'espace d'écriture lié à Presence : un dossier privé par personne, un tronc commun
-          collaboratif, et les corrections de l'enseignant, sur Windows, macOS et Linux.
+          {t.subtitle}
         </motion.p>
 
         <motion.div {...reveal(0.66)} className="mt-8 flex w-full max-w-xl flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
@@ -59,34 +62,34 @@ export function HomeHero() {
             href="#decouvrir"
             className="button-primary button-sky inline-flex min-h-12 w-full items-center gap-2 px-6 text-base sm:w-auto"
           >
-            Découvrir Scribe
+            {t.discover}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 5v14m0 0 4-4m-4 4-4-4" /></svg>
           </a>
           <Link
-            href="/telecharger"
+            href={localizedPath(locale, "/telecharger")}
             className="button-primary button-ghost-light inline-flex min-h-12 w-full items-center gap-2 px-6 text-base sm:w-auto"
           >
-            Télécharger l'app
+            {t.downloadApp}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
           </Link>
         </motion.div>
 
         <motion.p {...reveal(0.78)} className="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
           <span className="size-2 shrink-0 rounded-full bg-scribe-sky shadow-md" aria-hidden />
-          Version {CURRENT_VERSION} disponible — Windows, macOS et Linux
+          {fmt(t.versionAvailable, { version: CURRENT_VERSION })}
         </motion.p>
 
         <motion.a
           {...reveal(0.9)}
           href="#decouvrir"
-          aria-label="Défiler vers la suite"
+          aria-label={t.scrollToContent}
           className="mt-9 grid size-10 place-items-center rounded-full border border-white/35 text-white/75 transition hover:border-white hover:text-white"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
         </motion.a>
 
         <motion.p {...reveal(0.9)} className="mt-4 text-xs font-semibold uppercase tracking-widest text-white/40">
-          Application de bureau open source
+          {t.openSource}
         </motion.p>
       </div>
     </section>

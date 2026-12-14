@@ -1,4 +1,4 @@
-import { DOWNLOAD_PLATFORMS, type DownloadPlatform } from "@/lib/downloads";
+import type { DownloadPlatform } from "@/lib/downloads";
 import { Reveal } from "@/components/ui/reveal";
 
 const PLATFORM_ICONS: Record<DownloadPlatform["icon"], React.ReactNode> = {
@@ -13,10 +13,10 @@ const PLATFORM_ICONS: Record<DownloadPlatform["icon"], React.ReactNode> = {
   ),
 };
 
-export function DownloadCards() {
+export function DownloadCards({ platforms }: { platforms: DownloadPlatform[] }) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      {DOWNLOAD_PLATFORMS.map((platform, index) => (
+      {platforms.map((platform, index) => (
         <Reveal key={platform.id} delay={index * 0.1} className="h-full">
         <article key={platform.id} className="download-card flex h-full flex-col p-6">
           <div className="flex items-center gap-3">

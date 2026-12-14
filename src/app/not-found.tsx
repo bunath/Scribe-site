@@ -9,8 +9,8 @@ export default function NotFound() {
         La page que vous cherchez a peut-être été déplacée ou supprimée.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/" className="button-primary">Retour à l'accueil</Link>
-        <Link href="/blog" className="button-secondary">Voir le blog</Link>
+        <Link href="/fr" className="button-primary">Retour à l'accueil</Link>
+        <Link href="/fr/blog" className="button-secondary">Voir le blog</Link>
       </div>
     </main>
   );

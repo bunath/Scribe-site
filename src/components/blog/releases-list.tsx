@@ -9,8 +9,12 @@ import {
   type GitHubRelease,
 } from "@/lib/github-releases";
 import { RELEASES_URL } from "@/lib/downloads";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/fr";
+import { localizedPath } from "@/lib/routes";
+import { fmt } from "@/lib/format";
 
-export function ReleasesList() {
+export function ReleasesList({ t, locale }: { t: Dictionary["releases"]; locale: Locale }) {
   const [releases, setReleases] = useState<GitHubRelease[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -31,14 +35,14 @@ export function ReleasesList() {
   if (failed) {
     return (
       <div className="rounded-3xl border border-scribe-line bg-white p-6 text-sm leading-relaxed text-scribe-muted">
-        Les notes de mise à jour n'ont pas pu être chargées depuis GitHub.{" "}
+        {t.failed}{" "}
         <a
           href={RELEASES_URL}
           target="_blank"
           rel="noreferrer"
           className="font-bold text-scribe-blue hover:text-scribe-ink"
         >
-          Voir les releases sur GitHub →
+          {t.viewReleases}
         </a>
       </div>
     );
@@ -46,7 +50,7 @@ export function ReleasesList() {
 
   if (!releases) {
     return (
-      <div className="grid gap-4 md:grid-cols-3" aria-label="Chargement des notes de mise à jour">
+      <div className="grid gap-4 md:grid-cols-3" aria-label={t.loading}>
         {[0, 1, 2].map((i) => (
           <div key={i} className="animate-pulse rounded-3xl border border-scribe-line bg-white p-5">
             <div className="h-3 w-24 rounded bg-scribe-line" />
@@ -62,7 +66,7 @@ export function ReleasesList() {
   if (releases.length === 0) {
     return (
       <p className="text-sm leading-relaxed text-scribe-muted">
-        Aucune note de mise à jour publiée pour le moment.
+        {t.empty}
       </p>
     );
   }
@@ -72,7 +76,7 @@ export function ReleasesList() {
       {releases.map((release) => (
         <Link
           key={release.tag_name}
-          href={`/blog/maj/${encodeURIComponent(release.tag_name)}`}
+          href={localizedPath(locale, `/blog/maj/${encodeURIComponent(release.tag_name)}`)}
           className="post-card block h-full"
         >
           <div className="post-cover">
@@ -85,15 +89,15 @@ export function ReleasesList() {
           </div>
           <div className="p-5">
             <p className="text-[11px] font-bold uppercase tracking-widest text-scribe-blue">
-              Version {release.tag_name} · {formatReleaseDate(release.published_at)}
+              {fmt(t.versionLabel, { tag: release.tag_name })} · {formatReleaseDate(release.published_at, locale)}
             </p>
             <h3 className="mt-2 text-lg font-bold leading-snug text-scribe-ink">
               {release.name?.trim() || release.tag_name}
             </h3>
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-scribe-muted">
-              {releaseExcerpt(release.body)}
+              {releaseExcerpt(release.body, t.fallbackExcerpt)}
             </p>
-            <p className="mt-4 text-sm font-bold text-scribe-blue">Lire les notes de version →</p>
+            <p className="mt-4 text-sm font-bold text-scribe-blue">{t.readNotes}</p>
           </div>
         </Link>
       ))}

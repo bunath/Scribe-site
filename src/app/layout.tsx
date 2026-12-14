@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,13 +8,17 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
 };
 
+// Applique le thème avant le premier rendu : choix mémorisé dans
+// localStorage, sinon préférence du système. Sans ce script, le site
+// s'afficherait brièvement en clair avant de basculer en sombre.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("scribe-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr">
-      <body className="flex min-h-dvh flex-col bg-scribe-canvas font-sans text-[#1c2b45] antialiased">
-        <SiteHeader />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+    <html lang="fr" data-theme="light">
+      <body className="flex min-h-dvh flex-col bg-scribe-canvas font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {children}
       </body>
     </html>
   );

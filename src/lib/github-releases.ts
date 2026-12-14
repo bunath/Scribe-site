@@ -75,10 +75,10 @@ export async function fetchReleaseByTag(tag: string, signal: AbortSignal) {
   return release;
 }
 
-export function formatReleaseDate(isoDate: string | null): string {
+export function formatReleaseDate(isoDate: string | null, locale: "fr" | "en" = "fr"): string {
   if (!isoDate) return "";
   try {
-    return new Intl.DateTimeFormat("fr-FR", {
+    return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fr-FR", {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -88,7 +88,7 @@ export function formatReleaseDate(isoDate: string | null): string {
   }
 }
 
-export function releaseExcerpt(body: string | null): string {
+export function releaseExcerpt(body: string | null, fallback = "Notes de version de Scribe."): string {
   if (!body) return "";
   const firstParagraph = body
     .split(/\n\s*\n/)
@@ -100,6 +100,6 @@ export function releaseExcerpt(body: string | null): string {
       .replace(/[*_~`>|]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, 220) || "Notes de version de Scribe."
+      .slice(0, 220) || fallback
   );
 }

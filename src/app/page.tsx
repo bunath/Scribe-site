@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/hero";
 import { Features } from "@/components/home/features";
+import { ProductMockup } from "@/components/home/product-mockup";
+import { Stories } from "@/components/home/stories";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { WhatsNew } from "@/components/home/whats-new";
 import { BlogTeaser } from "@/components/home/blog-teaser";
@@ -14,9 +16,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main id="contenu">
+    <main id="contenu" className="overflow-x-clip">
       <HomeHero />
       <Features />
+      <ProductMockup />
+      <Stories />
       <HowItWorks />
       <WhatsNew />
       <BlogTeaser />

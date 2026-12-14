@@ -1,4 +1,5 @@
 import { DOWNLOAD_PLATFORMS, type DownloadPlatform } from "@/lib/downloads";
+import { Reveal } from "@/components/ui/reveal";
 
 const PLATFORM_ICONS: Record<DownloadPlatform["icon"], React.ReactNode> = {
   windows: (
@@ -15,8 +16,9 @@ const PLATFORM_ICONS: Record<DownloadPlatform["icon"], React.ReactNode> = {
 export function DownloadCards() {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      {DOWNLOAD_PLATFORMS.map((platform) => (
-        <article key={platform.id} className="download-card flex flex-col p-6">
+      {DOWNLOAD_PLATFORMS.map((platform, index) => (
+        <Reveal key={platform.id} delay={index * 0.1} className="h-full">
+        <article key={platform.id} className="download-card flex h-full flex-col p-6">
           <div className="flex items-center gap-3">
             <span className="feature-icon">{PLATFORM_ICONS[platform.icon]}</span>
             <h2 className="text-xl font-extrabold text-scribe-ink">{platform.name}</h2>
@@ -31,13 +33,14 @@ export function DownloadCards() {
               >
                 <span className="min-w-0">
                   <span className="block truncate">{file.label}</span>
-                  <span className="block truncate text-xs font-medium text-white/75">{file.fileName} · {file.size}</span>
+                  <span className="block text-xs font-medium break-all text-white/75">{file.fileName} · {file.size}</span>
                 </span>
                 <svg className="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
               </a>
             ))}
           </div>
         </article>
+        </Reveal>
       ))}
     </div>
   );

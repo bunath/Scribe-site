@@ -1,14 +1,16 @@
+import { Reveal } from "@/components/ui/reveal";
+
 type Feature = { title: string; text: string; icon: React.ReactNode };
 
 const ICONS = {
   pen: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
   ),
   check: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
   ),
   share: (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
   ),
   download: (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
@@ -21,7 +23,7 @@ const ICONS = {
   ),
 };
 
-const FEATURES: Feature[] = [
+const PILLARS: Feature[] = [
   {
     title: "Écrire avec WordScribe",
     text: "Documents natifs, import DOCX, export DOCX et PDF, sauvegarde automatique et historique des versions.",
@@ -37,6 +39,9 @@ const FEATURES: Feature[] = [
     text: "Un tronc commun collaboratif par feuille, des partages ciblés et un accusé de réception en fin de téléchargement.",
     icon: ICONS.share,
   },
+];
+
+const MORE: Feature[] = [
   {
     title: "Télécharger sans peur",
     text: "Des fichiers jusqu'à 110 Go, téléchargés par morceaux de 4 Mo avec reprise au même endroit après une coupure.",
@@ -56,25 +61,42 @@ const FEATURES: Feature[] = [
 
 export function Features() {
   return (
-    <section id="decouvrir" className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">Fonctionnalités</p>
-          <h2 className="text-2xl font-extrabold tracking-tight text-scribe-ink sm:text-3xl">
-            Tout pour écrire, corriger et partager
-          </h2>
+    <section id="decouvrir" className="mx-auto max-w-7xl scroll-mt-28 px-5 py-16 sm:px-8 sm:py-20">
+      <Reveal>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-scribe-blue">Fonctionnalités</p>
+            <h2 className="text-3xl font-extrabold tracking-tight text-scribe-ink sm:text-4xl">
+              Tout pour écrire, corriger et partager
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-scribe-muted">
+            Scribe réunit l'écriture, la correction et le partage dans un seul espace.
+          </p>
         </div>
-        <p className="max-w-sm text-sm text-scribe-muted">
-          Scribe réunit l'écriture, la correction et le partage dans un seul espace.
-        </p>
+      </Reveal>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {PILLARS.map((feature, index) => (
+          <Reveal key={feature.title} delay={index * 0.12} className="h-full">
+            <article className="feature-card-dark flex h-full flex-col">
+              <div className="feature-icon-dark">{feature.icon}</div>
+              <h3 className="mt-5 text-xl font-extrabold tracking-tight">{feature.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{feature.text}</p>
+            </article>
+          </Reveal>
+        ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => (
-          <article key={feature.title} className="feature-card">
-            <div className="feature-icon">{feature.icon}</div>
-            <h3 className="mt-4 text-base font-bold text-scribe-ink">{feature.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-scribe-muted">{feature.text}</p>
-          </article>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {MORE.map((feature, index) => (
+          <Reveal key={feature.title} delay={index * 0.1} className="h-full">
+            <article className="feature-card h-full">
+              <div className="feature-icon">{feature.icon}</div>
+              <h3 className="mt-4 text-base font-bold text-scribe-ink">{feature.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-scribe-muted">{feature.text}</p>
+            </article>
+          </Reveal>
         ))}
       </div>
     </section>

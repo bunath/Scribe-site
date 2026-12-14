@@ -23,7 +23,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
 
   return (
-    <main id="contenu" className="mx-auto max-w-4xl px-5 pb-20 pt-12 sm:px-8">
+    <main id="contenu" className="mx-auto max-w-4xl overflow-x-clip px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
       <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm text-scribe-quiet" aria-label="Fil d'Ariane">
         <Link href="/" className="hover:text-scribe-blue">Accueil</Link>
         <span aria-hidden>/</span>

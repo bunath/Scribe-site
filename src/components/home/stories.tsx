@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/ui/reveal";
 import { easeOutScribe } from "@/lib/motion";
@@ -95,15 +95,8 @@ const SLIDES: Slide[] = [
 
 export function Stories() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
   const slide = SLIDES[index];
-
-  useEffect(() => {
-    if (paused || reduceMotion) return;
-    const timer = window.setInterval(() => setIndex((value) => (value + 1) % SLIDES.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, reduceMotion]);
 
   const goTo = (next: number) => setIndex((next + SLIDES.length) % SLIDES.length);
 
@@ -140,11 +133,7 @@ export function Stories() {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div
-          className="overflow-hidden rounded-3xl border border-scribe-line bg-white shadow-sm"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
+        <div className="overflow-hidden rounded-3xl border border-scribe-line bg-white shadow-sm">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={slide.number}

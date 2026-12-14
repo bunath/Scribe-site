@@ -37,8 +37,8 @@ export function WhatsNew() {
               <Link href="/telecharger" className="button-primary button-sky w-full sm:w-auto">
                 Télécharger la {CURRENT_VERSION}
               </Link>
-              <Link href="/blog/scribe-1-1-0-est-disponible" className="button-primary button-ghost-light w-full sm:w-auto">
-                Lire l'annonce sur le blog
+              <Link href="/blog/maj/v1.1.0" className="button-primary button-ghost-light w-full sm:w-auto">
+                Lire les notes de la 1.1.0
               </Link>
             </div>
           </div>

@@ -26,17 +26,21 @@ export function DownloadCards() {
           <p className="mt-3 text-sm leading-relaxed text-scribe-muted">{platform.description}</p>
           <div className="mt-5 flex flex-1 flex-col gap-3">
             {platform.files.map((file) => (
-              <a
-                key={file.fileName}
-                href={file.href}
-                className="button-primary w-full !justify-between !px-4 text-left"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate">{file.label}</span>
-                  <span className="block text-xs font-medium break-all text-white/75">{file.fileName} · {file.size}</span>
-                </span>
-                <svg className="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
-              </a>
+              <div key={file.fileName}>
+                <a
+                  href={file.href}
+                  className="button-primary w-full !justify-between !px-4 text-left"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate">{file.label}</span>
+                    <span className="block text-xs font-medium break-all text-white/75">{file.fileName} · {file.size}</span>
+                  </span>
+                  <svg className="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                </a>
+                {file.note && (
+                  <p className="mt-2 text-xs leading-relaxed text-scribe-muted">{file.note}</p>
+                )}
+              </div>
             ))}
           </div>
         </article>

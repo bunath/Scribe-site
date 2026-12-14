@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS, getPost } from "@/lib/blog";
+import { getBlogPosts, getPost } from "@/lib/blog";
 import { BlogMarkdown } from "@/components/blog/blog-markdown";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return {};
   return { title: post.title, description: post.description };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+  const posts = await getBlogPosts();
+  const others = posts.filter((p) => p.slug !== post.slug);
 
   return (
     <main id="contenu" className="mx-auto max-w-4xl overflow-x-clip px-5 pb-20 pt-28 sm:px-8 sm:pt-32">

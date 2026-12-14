@@ -6,10 +6,21 @@ Pieride (Next.js + React + Tailwind CSS), en français uniquement.
 
 Pages
 -----
-- /            Accueil : hero, fonctionnalités, Scribe en 3 gestes, nouveautés 1.1.0, blog, téléchargement
-- /telecharger Téléchargements : Windows, macOS et Linux (version 1.1.0)
-- /blog        Blog : liste des articles
-- /blog/[slug] Un article du blog (3 articles : Scribe 1.1.0, reprise après coupure, écrire-corriger-partager)
+- /            Accueil : hero, fonctionnalités, Scribe en 3 gestes (navigation manuelle, sans défilement auto), nouveautés 1.1.0, blog, téléchargement
+- /telecharger Téléchargements : Windows, macOS (installateur .dmg recommandé + application .app seule) et Linux (version 1.1.0)
+- /blog        Blog : articles + notes de mise à jour (récupérées automatiquement depuis GitHub)
+- /blog/[slug] Un article du blog (2 articles : reprise après coupure, écrire-corriger-partager)
+- /blog/maj/[tag] Notes de version d'une release GitHub (ex. /blog/maj/v1.1.0)
+
+Articles du blog
+----------------
+Les articles vivent dans content/blog/*.md, avec un frontmatter
+(title, description, date, category). Ils sont lus au moment du build
+par src/lib/blog.ts. Pour ajouter un article, il suffit d'ajouter un
+fichier .md : la page /blog et la page article sont générées
+automatiquement. Les notes de mise à jour, elles, ne sont pas des
+fichiers : elles sont récupérées côté client depuis l'API GitHub
+(src/lib/github-releases.ts, dépôt bunath/Scribe).
 
 Tester en local
 ---------------

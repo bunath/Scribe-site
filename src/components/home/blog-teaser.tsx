@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BLOG_POSTS } from "@/lib/blog";
+import { getBlogPosts } from "@/lib/blog";
 import { Reveal } from "@/components/ui/reveal";
 
-export function BlogTeaser() {
-  const posts = BLOG_POSTS.slice(0, 3);
+export async function BlogTeaser() {
+  const posts = (await getBlogPosts()).slice(0, 3);
   return (
     <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
       <Reveal>

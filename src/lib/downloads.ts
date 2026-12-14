@@ -11,6 +11,7 @@ export type DownloadFile = {
   fileName: string;
   size: string;
   href: string;
+  note?: string;
 };
 
 export type DownloadPlatform = {
@@ -39,14 +40,21 @@ export const DOWNLOAD_PLATFORMS: DownloadPlatform[] = [
   {
     id: "macos",
     name: "macOS",
-    description: "Image disque universelle, Apple Silicon et Intel.",
+    description: "Image disque universelle, Apple Silicon et Intel. L'archive .app est l'application seule, à dézipper et glisser dans Applications.",
     icon: "apple",
     files: [
       {
-        label: "Image .dmg universelle",
+        label: "Installeur .dmg — recommandé",
         fileName: "Martinews.Scribe_1.1.0_universal.dmg",
         size: "64,6 Mo",
         href: latestDownload("Martinews.Scribe_1.1.0_universal.dmg"),
+      },
+      {
+        label: "Application .app seule",
+        fileName: "Martinews.Scribe_universal.app.tar.gz",
+        size: "64,8 Mo",
+        href: latestDownload("Martinews.Scribe_universal.app.tar.gz"),
+        note: "À dézipper, puis glisser l'application dans le dossier Applications.",
       },
     ],
   },

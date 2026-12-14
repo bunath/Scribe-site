@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BLOG_POSTS, getPost } from "@/lib/blog";
+import { BlogMarkdown } from "@/components/blog/blog-markdown";
+
+export function generateStaticParams() {
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  return { title: post.title, description: post.description };
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+
+  return (
+    <main id="contenu" className="mx-auto max-w-4xl px-5 pb-20 pt-12 sm:px-8">
+      <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm text-scribe-quiet" aria-label="Fil d'Ariane">
+        <Link href="/" className="hover:text-scribe-blue">Accueil</Link>
+        <span aria-hidden>/</span>
+        <Link href="/blog" className="hover:text-scribe-blue">Blog</Link>
+        <span aria-hidden>/</span>
+        <span className="font-semibold text-scribe-ink">{post.title}</span>
+      </nav>
+
+      <article>
+        <p className="text-xs font-bold uppercase tracking-widest text-scribe-blue">
+          {post.category} · {post.date}
+        </p>
+        <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-scribe-ink sm:text-5xl">
+          {post.title}
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-scribe-muted">{post.description}</p>
+        <div className="mt-8 border-t border-scribe-line pt-8">
+          <BlogMarkdown content={post.content} />
+        </div>
+      </article>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-scribe-line pt-6 text-sm">
+        <Link href="/blog" className="font-bold text-scribe-blue hover:text-scribe-ink">
+          ← Tous les articles
+        </Link>
+        <Link href="/telecharger" className="font-bold text-scribe-blue hover:text-scribe-ink">
+          Télécharger Scribe →
+        </Link>
+      </div>
+
+      {others.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-extrabold text-scribe-ink">À lire aussi</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {others.map((other) => (
+              <Link key={other.slug} href={`/blog/${other.slug}`} className="post-card block p-5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-scribe-blue">
+                  {other.category} · {other.date}
+                </p>
+                <h3 className="mt-2 text-base font-bold leading-snug text-scribe-ink">{other.title}</h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-scribe-muted">{other.description}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
